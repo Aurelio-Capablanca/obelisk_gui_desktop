@@ -1,0 +1,31 @@
+import { Button, ComboBox } from "std-widgets.slint";
+
+
+export component MainWindow inherits Window {
+    title: "Board";
+    preferred-width: 1800px;
+    preferred-height: 1600px;
+
+    in-out property <int> counter: 0;    
+    callback decrease();
+    callback increase(); 
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 8px;
+
+        Button {
+            text : "Increment";
+            clicked => { root.increase(); }
+        }
+
+        Text {
+            text: "Counting sheeps! : \{root.counter}";
+        }
+
+        Button {
+            text: "Decrease";
+            clicked => { root.decrease(); }
+        }
+    }
+}
