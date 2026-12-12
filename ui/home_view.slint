@@ -1,0 +1,20 @@
+
+
+import { Button } from "std-widgets.slint";
+export component HomeView inherits Rectangle {
+
+    callback go_count_sheeps();
+
+    VerticalLayout {
+        padding: 16px;
+
+        Text {
+            text: "Obelisk Home";
+        }
+
+        Button {
+            text: "Go to Count Sheeps!";
+            clicked => { go_count_sheeps(); }
+        }
+    }
+}

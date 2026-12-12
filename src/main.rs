@@ -5,9 +5,8 @@ slint::include_modules!();
 mod counting_sheeps {
     use std::cell::Cell;
 
-    use crate::{
-        MainWindow,
-        counting_sheeps::ClickCounter::{Decrement, Increment},
+    use crate::{        
+        MainWindow, counting_sheeps::ClickCounter::{Decrement, Increment},
     };
 
     #[derive(Clone, Copy)]

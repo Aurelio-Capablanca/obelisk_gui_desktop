@@ -1,0 +1,28 @@
+import { CountingSheepWindow } from "counting_sheeps.slint";
+import { HomeView } from "home_view.slint";
+
+
+export enum Screens { home_view, counting_sheeps }
+
+export component MainWindow inherits Window {
+    title: "Obelisk Boards";
+    preferred-width: 800px;
+    preferred-height: 600px;
+
+    in-out property <Screens> screen: Screens.home-view;
+    in property <int> counter;
+    callback increase();
+    callback decrease();
+
+    VerticalLayout {
+        if root.screen == Screens.home_view: HomeView {
+            go_count_sheeps => { root.screen = Screens.counting_sheeps; }
+        }
+        if root.screen == Screens.counting_sheeps: CountingSheepWindow {
+            counter: root.counter;
+            increase => { root.increase(); }
+            decrease => { root.decrease(); }
+            back_main => { root.screen = Screens.home_view; }
+        }
+    }
+}
