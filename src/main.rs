@@ -1,4 +1,4 @@
-use std::{cell::{Cell, RefCell}, rc::Rc};
+use std::cell::RefCell;
 
 use crate::outer::view_events::state::{app_state::{AppState, SharedState}, easter_egg};
 
