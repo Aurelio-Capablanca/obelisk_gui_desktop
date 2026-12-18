@@ -1,12 +1,8 @@
 import { Button, ComboBox } from "std-widgets.slint";
-
+import { CountingSheepsLogics } from "sheeps_logic.slint";
 
 export component CountingSheepWindow inherits Rectangle {
-    in-out property <int> counter: 0;
-    callback decrease();
-    callback increase();
     callback back_main();
-
     VerticalLayout {
         padding: 16px;
         spacing: 8px;
@@ -18,16 +14,16 @@ export component CountingSheepWindow inherits Rectangle {
 
         Button {
             text: "Increment";
-            clicked => { root.increase(); }
+            clicked => { CountingSheepsLogics.increase(); }
         }
 
         Text {
-            text: "Counting sheeps ! \{root.counter}";
+            text: "Counting sheeps ! \{CountingSheepsLogics.counter}";
         }
 
         Button {
             text: "Decrease";
-            clicked => { root.decrease(); }
+            clicked => { CountingSheepsLogics.decrease(); }
         }
     }
 }

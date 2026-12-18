@@ -5,16 +5,26 @@ export component HomeView inherits Rectangle {
 
     callback go_count_sheeps();
 
-    VerticalLayout {
-        padding: 16px;
+    GridLayout {
+        Row {
+            VerticalLayout {
+                padding: 16px;
 
-        Text {
-            text: "Obelisk Home";
+                Text {
+                    text: "Obelisk Home";
+                }
+            }
         }
 
-        Button {
-            text: "Go to Count Sheeps!";
-            clicked => { go_count_sheeps(); }
+        Row {
+            VerticalLayout {
+                Button {
+                    //height: 25px;
+                    //width: 100px;
+                    text: "Go to Count Sheeps!";
+                    clicked => { go_count_sheeps(); }
+                }
+            }
         }
     }
 }
