@@ -1,28 +1,46 @@
+import { Button, HorizontalBox } from "std-widgets.slint";
 
 
-import { Button } from "std-widgets.slint";
 export component HomeView inherits Rectangle {
 
     callback go_count_sheeps();
 
-    GridLayout {
-        Row {
-            VerticalLayout {
-                padding: 16px;
+    VerticalLayout {
+        height: 102px;
+        width: 10%;
+        alignment: start;
 
-                Text {
-                    text: "Obelisk Home";
-                }
+        Rectangle {
+            Text {
+                text: "Home View";
             }
         }
 
-        Row {
-            VerticalLayout {
-                Button {
-                    //height: 25px;
-                    //width: 100px;
-                    text: "Go to Count Sheeps!";
-                    clicked => { go_count_sheeps(); }
+        Rectangle {
+            width: 50%;
+            padding: 20px;
+            GridLayout {
+                Row {
+                    HorizontalBox {
+                        Rectangle {
+                            preferred-width: 100%;
+                            preferred-height: 100%;
+                            Button {
+                                text: "Go to Count Sheeps!";
+                                clicked => { go_count_sheeps(); }
+                            }
+                        }
+                    }
+                }
+
+                Row {
+                    HorizontalBox {
+                        Rectangle {
+                            Button {
+                                text: "Add More Boards!";
+                            }
+                        }
+                    }
                 }
             }
         }

@@ -6,24 +6,22 @@ export enum Screens { home_view, boards, card_manager, present_board, counting_s
 
 
 export component MainWindow inherits Window {
-    title: "Obelisk Boards";
-    preferred-width: 800px;
-    preferred-height: 600px;
+    title: "Obelisk Tasks & Boards";
+    width: 1300px;
+    height: 800px;
 
     in-out property <Screens> screen: Screens.home-view;
 
     Rectangle {
         border-radius: 25px;
         background: gray;
+        
 
         HorizontalLayout {
             if root.screen == Screens.home_view: HomeView {
                 go_count_sheeps => { root.screen = Screens.counting_sheeps; }
             }
-            if root.screen == Screens.counting_sheeps: CountingSheepWindow {
-                // counter: root.counter;
-                // increase => { root.increase(); }
-                // decrease => { root.decrease(); }
+            if root.screen == Screens.counting_sheeps: CountingSheepWindow {               
                 back_main => { root.screen = Screens.home_view; }
             }
         }
